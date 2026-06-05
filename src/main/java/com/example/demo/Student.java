@@ -29,32 +29,35 @@ public class Student {
             updatable = false
     )
     private Long id;
+
     @Column(
             name = "first_name",
             nullable = false,
             columnDefinition = "TEXT"
     )
     private String firstName;
+
     @Column(
             name = "last_name",
             nullable = false,
             columnDefinition = "TEXT"
     )
     private String lastName;
+
     @Column(
             name = "email",
             nullable = false,
             columnDefinition = "TEXT"
     )
     private String email;
+
     @Column(
             name = "age",
             nullable = false
     )
     private Integer age;
 
-    public Student(Long id, String firstName, String lastName, String email, Integer age) {
-        this.id = id;
+    public Student(String firstName, String lastName, String email, Integer age) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -85,7 +88,7 @@ public class Student {
         return this.lastName;
     }
 
-    public void getLastName(String lastName){
+    public void setLastName(String lastName){
         this.lastName = lastName;
     }
 
@@ -93,7 +96,7 @@ public class Student {
         return this.email;
     }
 
-    public void getEmail(String email){
+    public void setEmail(String email){
         this.email = email;
     }
 
