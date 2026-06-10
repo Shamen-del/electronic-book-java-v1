@@ -3,12 +3,7 @@ package com.example.demo;
 import javax.persistence.*;
 
 @Entity(name = "Course")
-@Table(
-        name = "course",
-        uniqueConstraints = {
-                @UniqueConstraint(name = "course_name_unique", columnNames = "course_name")
-        }
-)
+@Table( name = "course" )
 public class Course {
     @Id
     @SequenceGenerator(
@@ -20,11 +15,13 @@ public class Course {
             generator = "course_id_sequence",
             strategy = GenerationType.SEQUENCE
     )
+    @Column(updatable = false)
     private Long id;
 
     @Column(
-            name = "course_name",
+            name = "title",
             nullable = false,
+            unique = true,
             columnDefinition = "TEXT"
     )
     private String courseName;

@@ -19,12 +19,15 @@ public class Application {
     }
 
     @Bean
-    CommandLineRunner commandLineRunner(StudentRepository studentRepository, StudentIdCardRepository studentIdCardRepository){
+    CommandLineRunner commandLineRunner(CourseRepository courseRepository){
         return args -> {
-            Student sean = new Student("Sean", "Johnson", "sean@gmail.com", 19);
+            Course introToProgramming = new Course("Intro to Programming", 6, null);
 
-            StudentIdCard card = new StudentIdCard("1234567", sean);
-            studentIdCardRepository.save(card);
+            courseRepository.save(introToProgramming);
+
+            Course introToOop = new Course("Intro to Oop", 6, introToProgramming);
+
+            courseRepository.save(introToOop);
         };
     }
 }
