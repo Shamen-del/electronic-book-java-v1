@@ -1,6 +1,9 @@
 package com.example.demo;
 
+import com.example.demo.student.Student;
 import javax.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity(name = "Course")
 @Table( name = "course" )
@@ -39,6 +42,15 @@ public class Course {
             foreignKey = @ForeignKey(name = "course_prerequisite_fk")
     )
     private Course coursePrerequisiteId;
+
+    @ManyToMany(
+            mappedBy = "enrolledCourses",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE}
+    )
+    private List<Student> students = new ArrayList<>();
+
+    public List<Student> getStudents() { return students; }
+    public void setStudents(List<Student> students) { this.students = students; }
 
     public Course(){}
 

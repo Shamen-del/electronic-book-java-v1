@@ -1,6 +1,11 @@
 package com.example.demo.student;
 
+import com.example.demo.Course;
+
 import javax.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static javax.persistence.GenerationType.SEQUENCE;
 
@@ -63,6 +68,32 @@ public class Student {
             cascade = {CascadeType.PERSIST, CascadeType.REMOVE}
     )
     private StudentIdCard studentIdCard;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "student_course_enrollment",
+            joinColumns = @JoinColumn(
+                    name = "student_id",
+                    referencedColumnName = "id",
+                    foreignKey = @ForeignKey(name = "enrollment_student_fk")
+            ),
+            inverseJoinColumns = @JoinColumn(
+                    name = "course_id",
+                    referencedColumnName = "id",
+                    foreignKey = @ForeignKey(name = "enrollment_course_fk")
+            )
+    )
+    private List<Course> enrolledCourses = new ArrayList<>();
+
+    public List<Course> getEnrolledCourses() { return enrolledCourses; }
+
+    public void setEnrolledCourses(List<Course> enrolledCourses) { this.enrolledCourses = enrolledCourses; }
+
+    public void addCourse(Course course) {
+        if(!this.enrolledCourses.contains(course)) {
+            this.enrolledCourses.add(course);
+        }
+    }
 
     public Student(String firstName, String lastName, String email, Integer age) {
         this.firstName = firstName;
