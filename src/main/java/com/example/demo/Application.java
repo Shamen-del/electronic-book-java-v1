@@ -21,31 +21,13 @@ public class Application {
 
     @Bean
     @Transactional
-    CommandLineRunner commandLineRunner(StudentRepository studentRepository ,CourseRepository courseRepository){
-        return args -> {
-            Course introToOop = new Course("Intro to OOP", 4, null);
-            Course advancedJava = new Course("Advanced Java", 6, introToOop);
-            Course dataScience = new Course("Data Science & ML", 5, null);
+    CommandLineRunner commandLineRunner(StudentRepository studentRepository, StudentIdCardRepository studentIdCardRepository, CourseRepository courseRepository) {
+        return args -> {System.out.println("--- FETCHING UPDATED DATA ---");
+            Student fetchedStudent = studentRepository.getStudentAndCoursesByIdJPQL(5L)
+                    .orElseThrow(() -> new IllegalStateException("Student not found!"));
 
-            courseRepository.save(introToOop);
-            courseRepository.save(advancedJava);
-            courseRepository.save(dataScience);
-
-            Student student = new Student("Sean", "Shamen", "sean@university.edu", 21);
-
-            student.addCourse(advancedJava);
-            student.addCourse(dataScience);
-
-            studentRepository.save(student);
-
-            System.out.println("--- FETCHING STUDENT FROM DATABASE ---");
-            Student fetchedStudent = studentRepository.findById(1L).orElseThrow();
-
-            System.out.println("Student Name: " + fetchedStudent.getFirstName());
-
-            System.out.println("--- LOADING ENROLLED COURSES (LAZY TRIGGER) ---");
             fetchedStudent.getEnrolledCourses().forEach(course -> {
-                System.out.println("Taking Course: " + course.getCourseName());
+                System.out.println("Safely loaded course from bridge table: " + course.getCourseName());
             });
         };
     }
