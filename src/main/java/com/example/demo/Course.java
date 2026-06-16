@@ -43,14 +43,10 @@ public class Course {
     )
     private Course coursePrerequisiteId;
 
-    @ManyToMany(
-            mappedBy = "enrolledCourses",
-            cascade = {CascadeType.PERSIST, CascadeType.MERGE}
+    @OneToMany(
+            mappedBy = "course"
     )
-    private List<Student> students = new ArrayList<>();
-
-    public List<Student> getStudents() { return students; }
-    public void setStudents(List<Student> students) { this.students = students; }
+    private List<Enrollment> enrollments = new ArrayList<>();
 
     public Course(){}
 
@@ -70,6 +66,14 @@ public class Course {
     public Course getCoursePrerequisiteId(){
         return coursePrerequisiteId;
     }
+    public List<Enrollment> getEnrollments() { return enrollments; }
+    public List<Student> getStudents() {
+        List<Student> students = new ArrayList<>();
+        for (Enrollment enrollment: enrollments) {
+            students.add(enrollment.getStudent());
+        }
+        return students;
+    }
 
     // Setters
     public void setCourseName(String courseName){
@@ -78,7 +82,8 @@ public class Course {
     public void setCredits(Integer credits){
         this.credits = credits;
     }
-    public void setCoursePrerequisiteId(Course coursePrerequisiteId){
+    public void setCoursePrerequisiteId(Course coursePrerequisiteId) {
         this.coursePrerequisiteId = coursePrerequisiteId;
     }
+    public void setEnrollments(List<Enrollment> enrollments) { this.enrollments = enrollments; }
 }

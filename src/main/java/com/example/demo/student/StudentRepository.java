@@ -25,6 +25,6 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     List<String> getStudentEmailsByFirstNameJQPL(String firstName);
 
     // 3. Fetch a student and their courses together, bypassing LAZY loading safely
-    @Query("SELECT s FROM Student s LEFT JOIN FETCH s.enrolledCourses WHERE s.id = ?1")
+    @Query("SELECT s FROM Student s LEFT JOIN FETCH s.enrollments e LEFT JOIN FETCH e.course WHERE s.id = ?1")
     Optional<Student> getStudentAndCoursesByIdJPQL(Long id);
 }

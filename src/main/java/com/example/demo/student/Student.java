@@ -1,9 +1,8 @@
 package com.example.demo.student;
 
 import com.example.demo.Course;
-
+import com.example.demo.Enrollment;
 import javax.persistence.*;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,31 +68,12 @@ public class Student {
     )
     private StudentIdCard studentIdCard;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-            name = "student_course_enrollment",
-            joinColumns = @JoinColumn(
-                    name = "student_id",
-                    referencedColumnName = "id",
-                    foreignKey = @ForeignKey(name = "enrollment_student_fk")
-            ),
-            inverseJoinColumns = @JoinColumn(
-                    name = "course_id",
-                    referencedColumnName = "id",
-                    foreignKey = @ForeignKey(name = "enrollment_course_fk")
-            )
+    @OneToMany(
+            mappedBy = "student",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
     )
-    private List<Course> enrolledCourses = new ArrayList<>();
-
-    public List<Course> getEnrolledCourses() { return enrolledCourses; }
-
-    public void setEnrolledCourses(List<Course> enrolledCourses) { this.enrolledCourses = enrolledCourses; }
-
-    public void addCourse(Course course) {
-        if(!this.enrolledCourses.contains(course)) {
-            this.enrolledCourses.add(course);
-        }
-    }
+    private List<Enrollment> enrollments = new ArrayList<>();
 
     public Student(String firstName, String lastName, String email, Integer age) {
         this.firstName = firstName;
@@ -102,52 +82,58 @@ public class Student {
         this.age = age;
     }
 
-    public Student() {
+    public Student() {}
 
-    }
-
+    // Getters
     public Long getId() {
         return this.id;
     }
-
     public String getFirstName() {
         return this.firstName;
     }
-
-    public void setFirstName(String firstName){
-        this.firstName = firstName;
-    }
-
     public String getLastName() {
         return this.lastName;
     }
-
-    public void setLastName(String lastName){
-        this.lastName = lastName;
-    }
-
     public String getEmail() {
         return this.email;
     }
-
-    public void setEmail(String email){
-        this.email = email;
-    }
-
     public Integer getAge() {
         return this.age;
     }
-
-    public void setAge(Integer age){
-        this.age = age;
-    }
-
     public StudentIdCard getStudentIdCard(){
         return studentIdCard;
     }
+    public List<Enrollment> getEnrollments() { return enrollments; }
+    public List<Course> getCourses() {
+        List<Course> courses = new ArrayList<>();
+        for (Enrollment enrollment : enrollments) {
+            courses.add(enrollment.getCourse());
+        }
+        return courses;
+    }
 
+    // Setters
+    public void setFirstName(String firstName){
+        this.firstName = firstName;
+    }
+    public void setLastName(String lastName){
+        this.lastName = lastName;
+    }
+    public void setEmail(String email){
+        this.email = email;
+    }
+    public void setAge(Integer age){
+        this.age = age;
+    }
     public void setStudentIdCard(StudentIdCard studentIdCard){
         this.studentIdCard = studentIdCard;
+    }
+    public void enrollInCourse(Course course, String grade) {
+        Enrollment enrollment = new Enrollment(this, course, java.time.LocalDateTime.now(), grade);
+        this.enrollments.add(enrollment);
+    }
+    public void unenrollFromCourse(Course course) {
+        enrollments.removeIf(enrollment -> enrollment.getCourse().equals(course));
     }
 
     @Override

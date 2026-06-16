@@ -22,12 +22,37 @@ public class Application {
     @Bean
     @Transactional
     CommandLineRunner commandLineRunner(StudentRepository studentRepository, StudentIdCardRepository studentIdCardRepository, CourseRepository courseRepository) {
-        return args -> {System.out.println("--- FETCHING UPDATED DATA ---");
-            Student fetchedStudent = studentRepository.getStudentAndCoursesByIdJPQL(5L)
+        return args -> {
+            studentRepository.deleteAll();
+            courseRepository.deleteAll();
+            studentIdCardRepository.deleteAll();
+
+            System.out.println("--- GENERATING TEST DATA ---");
+
+            Course javaCourse = new Course("Intro to Java", 6, null);
+            courseRepository.save(javaCourse);
+
+            Student student = new Student("Alex", "Jones", "alex@example.com", 22);
+            StudentIdCard studentIdCard = new StudentIdCard("13127", student);
+            student.setStudentIdCard(studentIdCard);
+
+            student.enrollInCourse(javaCourse, "A");
+
+            studentRepository.save(student);
+
+            System.out.println("--- FETCHING UPDATED DATA ---");
+
+            // Fetch the student we just saved using its actual generated ID
+            Student fetchedStudent = studentRepository.getStudentAndCoursesByIdJPQL(student.getId())
                     .orElseThrow(() -> new IllegalStateException("Student not found!"));
 
-            fetchedStudent.getEnrolledCourses().forEach(course -> {
-                System.out.println("Safely loaded course from bridge table: " + course.getCourseName());
+            System.out.println("Student: " + fetchedStudent.getFirstName());
+
+            // Print out their courses and the grades from the bridge structure
+            fetchedStudent.getEnrollments().forEach(enrollment -> {
+                System.out.println("Course: " + enrollment.getCourse().getCourseName() +
+                        " | Grade achieved: " + enrollment.getGrade() +
+                        " | Enrolled on: " + enrollment.getEnrollmentTime());
             });
         };
     }

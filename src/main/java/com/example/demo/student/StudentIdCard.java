@@ -33,7 +33,7 @@ public class StudentIdCard {
     )
     private String cardNumber;
 
-    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST})
+    @OneToOne
     @JoinColumn(
             name = "student_id",
             referencedColumnName = "id",
