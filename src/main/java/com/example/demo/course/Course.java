@@ -1,6 +1,9 @@
-package com.example.demo;
+package com.example.demo.course;
 
+import com.example.demo.Enrollment;
 import com.example.demo.student.Student;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,6 +46,7 @@ public class Course {
     )
     private Course coursePrerequisiteId;
 
+    @JsonIgnore
     @OneToMany(
             mappedBy = "course"
     )
@@ -67,6 +71,7 @@ public class Course {
         return coursePrerequisiteId;
     }
     public List<Enrollment> getEnrollments() { return enrollments; }
+    @JsonIgnore
     public List<Student> getStudents() {
         List<Student> students = new ArrayList<>();
         for (Enrollment enrollment: enrollments) {

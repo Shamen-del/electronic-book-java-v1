@@ -1,16 +1,14 @@
 package com.example.demo;
 
-import com.example.demo.student.Student;
-import com.example.demo.student.StudentRepository;
-import com.example.demo.student.StudentIdCard;
-import com.example.demo.student.StudentIdCardRepository;
+import com.example.demo.course.Course;
+import com.example.demo.course.CourseRepository;
+import com.example.demo.student.*;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 import javax.transaction.Transactional;
-import java.util.List;
 
 @SpringBootApplication
 public class Application {

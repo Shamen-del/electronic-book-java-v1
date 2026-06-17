@@ -1,6 +1,8 @@
 package com.example.demo;
 
+import com.example.demo.course.Course;
 import com.example.demo.student.Student;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import javax.persistence.*;
 import java.time.LocalDateTime;
@@ -21,6 +23,7 @@ public class Enrollment {
     )
     private Long id;
 
+    @JsonIgnore
     @ManyToOne
     @JoinColumn(
             name = "student_id", referencedColumnName = "id", foreignKey = @ForeignKey(name = "student_id_fk")

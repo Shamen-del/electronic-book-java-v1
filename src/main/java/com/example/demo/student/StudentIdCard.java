@@ -1,5 +1,6 @@
 package com.example.demo.student;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.*;
 
 import static javax.persistence.GenerationType.SEQUENCE;
@@ -33,6 +34,7 @@ public class StudentIdCard {
     )
     private String cardNumber;
 
+    @JsonIgnore
     @OneToOne
     @JoinColumn(
             name = "student_id",

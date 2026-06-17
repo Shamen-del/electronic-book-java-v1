@@ -1,6 +1,6 @@
 package com.example.demo.student;
 
-import com.example.demo.Course;
+import com.example.demo.course.Course;
 import com.example.demo.Enrollment;
 import javax.persistence.*;
 import java.util.ArrayList;
