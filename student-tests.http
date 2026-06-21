@@ -1,0 +1,34 @@
+### Test 1: Get all students (To check current state)
+GET http://localhost:8080/api/v1/students
+
+###
+
+### Test 2: Create a valid new student
+POST http://localhost:8080/api/v1/students
+Content-Type: application/json
+
+{
+  "firstName": "John",
+  "lastName": "Doe",
+  "email": "johndoe@gmail.com",
+  "age": 18,
+  "studentIdCard": {
+    "cardNumber": "13128"
+  }
+}
+
+###
+
+### Test 3: Creat an invalid new student
+POST http://localhost:8080/api/v1/students
+Content-Type: application/json
+
+{
+  "firstName": "Baby",
+  "lastName": "Developer",
+  "email": "bbydev@gmail.com",
+  "age": 19,
+  "studentIdCard": {
+    "cardNumber": ""
+  }
+}
