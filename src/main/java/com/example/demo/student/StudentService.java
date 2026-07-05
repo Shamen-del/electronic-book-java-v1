@@ -1,5 +1,6 @@
 package com.example.demo.student;
 
+import com.example.demo.dto.StudentResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -44,5 +45,23 @@ public class StudentService {
         studentIdCard.setStudent(student);
 
         studentRepository.save(student);
+    }
+
+    public StudentResponseDTO convertToDTO(Student student) {
+        String cardNumber = (student.getStudentIdCard() != null) ?
+                student.getStudentIdCard().getCardNumber() :
+                "Student has no ID";
+
+        List<String> enrolledCourses = student.getEnrollments().stream().map(enrollment -> enrollment.getCourse().getCourseName()).toList();
+
+        return new StudentResponseDTO(
+                student.getId(),
+                student.getFirstName(),
+                student.getLastName(),
+                student.getEmail(),
+                student.getAge(),
+                cardNumber,
+                enrolledCourses
+        );
     }
 }
