@@ -6,14 +6,17 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 @Service
 public class StudentService {
     private final StudentRepository studentRepository;
+    private final StudentIdCardRepository studentIdCardRepository;
 
     @Autowired
-    public StudentService(StudentRepository studentRepository) {
+    public StudentService(StudentRepository studentRepository, StudentIdCardRepository studentIdCardRepository) {
         this.studentRepository = studentRepository;
+        this.studentIdCardRepository = studentIdCardRepository;
     }
 
     public List<Student> getAllStudents() { return studentRepository.findAll(); }
@@ -34,17 +37,22 @@ public class StudentService {
             throw new IllegalStateException("First name and last name cannot be identical!");
         }
 
-        if (student.getStudentIdCard() == null ||
-                student.getStudentIdCard().getCardNumber() == null ||
-                student.getStudentIdCard().getCardNumber().isBlank()) {
-
-            throw new IllegalStateException("Registration failed: A valid Student ID Card number must be provided!");
-        }
-
-        StudentIdCard studentIdCard = student.getStudentIdCard();
+        StudentIdCard studentIdCard = new StudentIdCard();
+        generateCardNumber(studentIdCard);
         studentIdCard.setStudent(student);
+        student.setStudentIdCard(studentIdCard);
 
         studentRepository.save(student);
+    }
+
+    private void generateCardNumber(StudentIdCard studentIdCard) {
+        Random random = new Random();
+        int min = 10000; int max = 99999;
+        String cardNumber = String.valueOf(random.nextInt(max - min + 1) + min);
+        while (studentIdCardRepository.findByCardNumber(cardNumber).isPresent()) {
+            cardNumber = String.valueOf(random.nextInt(max - min + 1) + min);
+        }
+        studentIdCard.setCardNumber(String.valueOf(cardNumber));
     }
 
     public StudentResponseDTO convertToDTO(Student student) {

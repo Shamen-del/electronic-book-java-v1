@@ -1,6 +1,9 @@
 package com.example.demo.student;
 
+import com.example.demo.dto.StudentRegistrationRequestDTO;
+import com.example.demo.dto.StudentResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.support.NullValue;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,18 +22,27 @@ public class StudentController {
 
     // Endpoint: GET http://localhost:8080/api/v1/students
     @GetMapping
-    public List<Student> getStudents() { return studentService.getAllStudents(); }
+    public List<StudentResponseDTO> getStudents() {
+        return studentService.getAllStudents().stream().map(studentService::convertToDTO).toList();
+    }
 
     // Endpoint: GET http://localhost:8080/api/v1/students/{studentId}
     @GetMapping(path = "{studentId}")
-    public Student getStudentById(@PathVariable("studentId") Long studentId) {
-        return studentService.getStudentWithCourses(studentId);
+    public StudentResponseDTO getStudentById(@PathVariable("studentId") Long studentId) {
+       Student student = studentService.getStudentWithCourses(studentId);
+       return studentService.convertToDTO(student);
     }
 
     // Endpoint: POST http://localhost:8080/api/v1/students
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void registerNewStudent(@RequestBody Student student) {
+    public void registerNewStudent(@RequestBody StudentRegistrationRequestDTO request) {
+        Student student = new Student(
+                request.getFirstName(),
+                request.getLastName(),
+                request.getEmail(),
+                request.getAge()
+        );
         studentService.addStudent(student);
     }
 }
