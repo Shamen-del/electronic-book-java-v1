@@ -2,7 +2,10 @@ package com.example.demo.course;
 
 import com.example.demo.Enrollment;
 import com.example.demo.student.Student;
+import com.example.demo.teacher.Teacher;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.hibernate.annotations.OnDelete;
+import org.hibernate.annotations.OnDeleteAction;
 
 import javax.persistence.*;
 import java.util.ArrayList;
@@ -51,6 +54,15 @@ public class Course {
             mappedBy = "course"
     )
     private List<Enrollment> enrollments = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(
+            name = "teacher_id",
+            referencedColumnName = "id",
+            nullable = true,
+            foreignKey = @ForeignKey(name = "course_teacher_fk")
+    )
+    private Teacher teacher;
 
     public Course(){}
 
