@@ -11,10 +11,7 @@ Content-Type: application/json
   "firstName": "John",
   "lastName": "Doe",
   "email": "johndoe@gmail.com",
-  "age": 18,
-  "studentIdCard": {
-    "cardNumber": "13128"
-  }
+  "age": 15
 }
 
 ###
