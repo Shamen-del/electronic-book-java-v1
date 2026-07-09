@@ -63,6 +63,7 @@ public class Teacher {
     }
 
     // Getters
+    public Long getId() { return id; }
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }
     public String getEmail() { return email; }

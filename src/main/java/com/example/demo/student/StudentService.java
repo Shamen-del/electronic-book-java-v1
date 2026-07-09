@@ -56,9 +56,7 @@ public class StudentService {
     }
 
     public StudentResponseDTO convertToDTO(Student student) {
-        String cardNumber = (student.getStudentIdCard() != null) ?
-                student.getStudentIdCard().getCardNumber() :
-                "Student has no ID";
+        String cardNumber = student.getStudentIdCard().getCardNumber();
 
         List<String> enrolledCourses = student.getEnrollments().stream().map(enrollment -> enrollment.getCourse().getCourseName()).toList();
 

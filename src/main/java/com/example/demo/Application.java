@@ -3,6 +3,8 @@ package com.example.demo;
 import com.example.demo.course.Course;
 import com.example.demo.course.CourseRepository;
 import com.example.demo.student.*;
+import com.example.demo.teacher.Teacher;
+import com.example.demo.teacher.TeacherRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -19,11 +21,15 @@ public class Application {
 
     @Bean
     @Transactional
-    CommandLineRunner commandLineRunner(StudentRepository studentRepository, StudentIdCardRepository studentIdCardRepository, CourseRepository courseRepository) {
+    CommandLineRunner commandLineRunner(StudentRepository studentRepository,
+                                        StudentIdCardRepository studentIdCardRepository,
+                                        CourseRepository courseRepository,
+                                        TeacherRepository teacherRepository) {
         return args -> {
             studentRepository.deleteAll();
             courseRepository.deleteAll();
             studentIdCardRepository.deleteAll();
+            teacherRepository.deleteAll();
 
             System.out.println("--- GENERATING TEST DATA ---");
 
@@ -37,6 +43,9 @@ public class Application {
             student.enrollInCourse(javaCourse, "A");
 
             studentRepository.save(student);
+
+            Teacher bestTeacher = new Teacher("Shamen", "Kalmurzaev", "shamenkhalmurzaev@gmail.com", 19, true);
+            teacherRepository.save(bestTeacher);
 
             System.out.println("--- FETCHING UPDATED DATA ---");
 

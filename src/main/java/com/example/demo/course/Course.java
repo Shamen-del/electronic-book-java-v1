@@ -91,6 +91,7 @@ public class Course {
         }
         return students;
     }
+    public Teacher getTeacher() { return teacher; }
 
     // Setters
     public void setCourseName(String courseName){
@@ -103,4 +104,5 @@ public class Course {
         this.coursePrerequisiteId = coursePrerequisiteId;
     }
     public void setEnrollments(List<Enrollment> enrollments) { this.enrollments = enrollments; }
+    public void setTeacher(Teacher teacher) { this.teacher = teacher; }
 }

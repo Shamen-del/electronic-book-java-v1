@@ -12,5 +12,5 @@ public interface TeacherRepository extends JpaRepository<Teacher, Long> {
     Optional<Teacher> findTeacherById(Long id);
 
     @Query("SELECT t FROM Teacher t WHERE t.active = ?1")
-    List<Teacher> findTeacherByActivityTrue(boolean isActive);
+    List<Teacher> findTeacherByActivity(boolean isActive);
 }
