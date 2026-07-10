@@ -5,6 +5,7 @@ import com.example.demo.dto.TeacherResponseDTO;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class TeacherService {
@@ -14,6 +15,17 @@ public class TeacherService {
     public TeacherService(TeacherRepository teacherRepository,CourseService courseService) {
         this.teacherRepository = teacherRepository;
         this.courseService = courseService;
+    }
+
+    public void addTeacher(Teacher teacher) {
+        if (teacher.getAge() < 18 | teacher.getAge() > 65)
+            throw new IllegalStateException("Teacher's age must be between 18 and 65!");
+
+        if (Objects.equals(teacher.getFirstName(), teacher.getLastName()))
+            throw new IllegalStateException("First name and last name cannot be identical!");
+
+        teacher.setActive(true);
+        teacherRepository.save(teacher);
     }
 
     public List<Teacher> getAllTeachers() {

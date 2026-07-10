@@ -44,9 +44,6 @@ public class Application {
 
             studentRepository.save(student);
 
-            Teacher bestTeacher = new Teacher("Shamen", "Kalmurzaev", "shamenkhalmurzaev@gmail.com", 19, true);
-            teacherRepository.save(bestTeacher);
-
             System.out.println("--- FETCHING UPDATED DATA ---");
 
             // Fetch the student we just saved using its actual generated ID

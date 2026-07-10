@@ -30,7 +30,7 @@ public class StudentService {
 
     public void addStudent(Student student) {
         if (student.getAge() < 18 || student.getAge() > 23) {
-            throw new IllegalStateException("Student age must be between 18 and 23!");
+            throw new IllegalStateException("Student's age must be between 18 and 23!");
         }
 
         if (Objects.equals(student.getFirstName(), student.getLastName())) {
