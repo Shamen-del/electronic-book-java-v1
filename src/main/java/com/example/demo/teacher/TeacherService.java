@@ -1,7 +1,7 @@
 package com.example.demo.teacher;
 
-import com.example.demo.course.CourseService;
 import com.example.demo.dto.TeacherResponseDTO;
+import com.example.demo.servicebridges.CourseTeacherService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,11 +10,14 @@ import java.util.Objects;
 @Service
 public class TeacherService {
     private final TeacherRepository teacherRepository;
-    private final CourseService courseService;
+    private final CourseTeacherService courseTeacherService;
 
-    public TeacherService(TeacherRepository teacherRepository,CourseService courseService) {
+    public TeacherService(
+            TeacherRepository teacherRepository,
+            CourseTeacherService courseTeacherService
+    ) {
         this.teacherRepository = teacherRepository;
-        this.courseService = courseService;
+        this.courseTeacherService = courseTeacherService;
     }
 
     public void addTeacher(Teacher teacher) {
@@ -28,6 +31,10 @@ public class TeacherService {
         teacherRepository.save(teacher);
     }
 
+    public Teacher getTeacherById(Long id) {
+        return teacherRepository.findById(id).orElseThrow(() -> new IllegalStateException("Teacher with the " + id + " ID does not exist!"));
+    }
+
     public List<Teacher> getAllTeachers() {
         return teacherRepository.findAll();
     }
@@ -36,7 +43,7 @@ public class TeacherService {
         if(teacherRepository.findById(teacherId).isEmpty()) {
             throw new IllegalStateException("Teacher with the " + teacherId + " ID does not exist!");
         }
-        courseService.unassignTeacherFromAllCourses(teacherId);
+        courseTeacherService.unassignTeacherFromAllCourses(teacherId);
         teacherRepository.deleteById(teacherId);
     }
 

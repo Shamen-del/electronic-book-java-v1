@@ -1,22 +1,23 @@
 package com.example.demo.course;
 
+import com.example.demo.servicebridges.CourseTeacherService;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 public class CourseService {
     private final CourseRepository courseRepository;
+    private final CourseTeacherService courseTeacherService;
 
-    public CourseService(CourseRepository courseRepository) {
+    public CourseService(CourseRepository courseRepository,
+                         CourseTeacherService courseTeacherService
+    ) {
         this.courseRepository = courseRepository;
+        this.courseTeacherService = courseTeacherService;
     }
 
-    public void unassignTeacherFromAllCourses(Long teacherId) {
-        List<Course> courses = courseRepository.getCourseTaughtByTeacherId(teacherId);
-        for (Course course : courses) {
-            course.setTeacher(null);
-        }
-        courseRepository.saveAll(courses);
+    public void setTeacher(Long id, Long teacherId) {
+        Course course = courseRepository.findById(id).orElseThrow(() -> new IllegalStateException("Course with the " + id + " ID does not exist!"));
+        course.setTeacher(courseTeacherService.getTeacher(teacherId));
+        courseRepository.save(course);
     }
 }

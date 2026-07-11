@@ -11,4 +11,6 @@ public interface CourseRepository extends JpaRepository<Course, Long> {
 
     @Query("SELECT c FROM Course c WHERE c.teacher.id = ?1")
     List<Course> getCourseTaughtByTeacherId(Long id);
+
+
 }

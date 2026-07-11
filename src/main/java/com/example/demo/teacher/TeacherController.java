@@ -29,4 +29,9 @@ public class TeacherController {
         );
         teacherService.addTeacher(teacher);
     }
+
+    @DeleteMapping(path = "{teacherId}")
+    public void removeTeacher(@PathVariable("teacherId") Long id) {
+        teacherService.deleteTeacher(id);
+    }
 }
