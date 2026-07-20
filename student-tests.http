@@ -43,12 +43,12 @@ Content-Type: application/json
 }
 
 ### Test 5: Set a teacher for a course
-PATCH http://localhost:8080/api/v1/courses/26/teacher?teacherId=3
-Content-Type: application/json
+PATCH http://localhost:8080/api/v1/courses/27/teacher?teacherId=4
+### Content-Type: application/json
 
-{
-  "teacherId": 2
-}
+### {
+###  "teacherId": 2
+### }
 
 ### Test 6: Delete a teacher
-DELETE http://localhost:8080/api/v1/teachers/3
+DELETE http://localhost:8080/api/v1/teachers/4

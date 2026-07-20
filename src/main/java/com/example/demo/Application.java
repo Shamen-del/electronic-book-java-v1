@@ -57,7 +57,7 @@ public class Application {
                 System.out.println("Course: " + enrollment.getCourse().getCourseName() +
                         " | Grade achieved: " + enrollment.getGrade() +
                         " | Enrolled on: " + enrollment.getEnrollmentTime());
-            }); 
+            });
         };
     }
 }
