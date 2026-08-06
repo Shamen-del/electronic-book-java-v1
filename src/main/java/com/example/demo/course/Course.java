@@ -1,11 +1,9 @@
 package com.example.demo.course;
 
-import com.example.demo.Enrollment;
+import com.example.demo.enrollment.Enrollment;
 import com.example.demo.student.Student;
 import com.example.demo.teacher.Teacher;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import org.hibernate.annotations.OnDelete;
-import org.hibernate.annotations.OnDeleteAction;
 
 import javax.persistence.*;
 import java.util.ArrayList;

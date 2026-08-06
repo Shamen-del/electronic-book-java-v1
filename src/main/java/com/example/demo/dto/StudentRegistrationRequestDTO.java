@@ -9,8 +9,6 @@ public class StudentRegistrationRequestDTO {
     private String email;
     private Integer age;
 
-    public StudentRegistrationRequestDTO() {}
-
     // Getters
     public String getFirstName() { return firstName; }
     public String getLastName() { return lastName; }

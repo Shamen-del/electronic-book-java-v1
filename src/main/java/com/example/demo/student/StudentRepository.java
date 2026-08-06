@@ -11,9 +11,6 @@ public interface StudentRepository extends JpaRepository<Student, Long> {
     // 3. Find all students older that a certain age
     List<Student> findStudentsByAgeGreaterThan(Integer age);
 
-    // Get a student by id
-    Optional<Student> findStudentById(Long id);
-
     // --- NEW JPQL METHODS ---
 
     // 1. Selecting the full object (s)

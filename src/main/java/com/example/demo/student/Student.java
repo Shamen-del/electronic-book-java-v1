@@ -1,7 +1,7 @@
 package com.example.demo.student;
 
 import com.example.demo.course.Course;
-import com.example.demo.Enrollment;
+import com.example.demo.enrollment.Enrollment;
 import javax.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -127,10 +127,6 @@ public class Student {
     }
     public void setStudentIdCard(StudentIdCard studentIdCard){
         this.studentIdCard = studentIdCard;
-    }
-    public void enrollInCourse(Course course, String grade) {
-        Enrollment enrollment = new Enrollment(this, course, java.time.LocalDateTime.now(), grade);
-        this.enrollments.add(enrollment);
     }
     public void unenrollFromCourse(Course course) {
         enrollments.removeIf(enrollment -> enrollment.getCourse().equals(course));

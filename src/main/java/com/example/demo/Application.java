@@ -2,6 +2,9 @@ package com.example.demo;
 
 import com.example.demo.course.Course;
 import com.example.demo.course.CourseRepository;
+import com.example.demo.enrollment.EnrollmentRepository;
+import com.example.demo.semester.Semester;
+import com.example.demo.semester.SemesterRepository;
 import com.example.demo.student.*;
 import com.example.demo.teacher.Teacher;
 import com.example.demo.teacher.TeacherRepository;
@@ -11,6 +14,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 import javax.transaction.Transactional;
+import java.time.LocalDateTime;
 
 @SpringBootApplication
 public class Application {
@@ -24,12 +28,16 @@ public class Application {
     CommandLineRunner commandLineRunner(StudentRepository studentRepository,
                                         StudentIdCardRepository studentIdCardRepository,
                                         CourseRepository courseRepository,
-                                        TeacherRepository teacherRepository) {
+                                        TeacherRepository teacherRepository,
+                                        EnrollmentRepository enrollmentRepository,
+                                        SemesterRepository semesterRepository) {
         return args -> {
             studentRepository.deleteAll();
             courseRepository.deleteAll();
             studentIdCardRepository.deleteAll();
             teacherRepository.deleteAll();
+            enrollmentRepository.deleteAll();
+            semesterRepository.deleteAll();
 
             System.out.println("--- GENERATING TEST DATA ---");
 
@@ -40,9 +48,10 @@ public class Application {
             StudentIdCard studentIdCard = new StudentIdCard("13127", student);
             student.setStudentIdCard(studentIdCard);
 
-            student.enrollInCourse(javaCourse, "A");
-
             studentRepository.save(student);
+
+            Semester semester = new Semester(LocalDateTime.now(), LocalDateTime.of(2027, 5, 28, 11, 59, 59));
+            semesterRepository.save(semester);
 
             System.out.println("--- FETCHING UPDATED DATA ---");
 

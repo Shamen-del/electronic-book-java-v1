@@ -1,6 +1,7 @@
-package com.example.demo;
+package com.example.demo.enrollment;
 
 import com.example.demo.course.Course;
+import com.example.demo.semester.Semester;
 import com.example.demo.student.Student;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -36,6 +37,14 @@ public class Enrollment {
     )
     private Course course;
 
+    @ManyToOne
+    @JoinColumn(
+            name = "semester_id",
+            referencedColumnName = "id",
+            foreignKey = @ForeignKey(name = "semester_id_fk")
+    )
+    private Semester semester;
+
     @Column( name = "grade", columnDefinition = "TEXT" )
     private String grade;
 
@@ -44,22 +53,26 @@ public class Enrollment {
 
     public Enrollment() {}
 
-    public Enrollment(Student student, Course course, LocalDateTime enrollmentTime, String grade) {
+    public Enrollment(Student student, Course course, Semester semester, LocalDateTime enrollmentTime, String grade) {
         this.student = student;
         this.course = course;
+        this.semester = semester;
         this.enrollmentTime = enrollmentTime;
         this.grade = grade;
     }
 
     // Getters
+    public Long getId() { return id; }
     public Student getStudent() { return student; }
     public Course getCourse() { return course; }
+    public Semester getSemester() { return semester; }
     public String getGrade() { return grade; }
     public LocalDateTime getEnrollmentTime() { return enrollmentTime; }
 
     // Setters
     public void addStudent(Student student) { this.student = student; }
     public void addCourse(Course course) { this.course = course; }
+    public void setSemester(Semester semester) { this.semester = semester; }
     public void setGrade(String grade) { this.grade = grade; }
     public void setEnrollmentTime(LocalDateTime enrollmentTime) { this.enrollmentTime = enrollmentTime; }
 }

@@ -39,12 +39,7 @@ public class SemesterService {
     }
 
     public List<Semester> getSemestersBySeason(Season season) {
-        List<Integer> months = switch (season) {
-            case FALL -> List.of(9, 10, 11, 12);
-            case SPRING -> List.of(1, 2, 3, 4, 5);
-            case SUMMER -> List.of(6, 7, 8);
-        };
-        return semesterRepository.getSemestersByMonths(months);
+        return semesterRepository.getSemestersByMonths(getMonthsBySeason(season));
     }
 
     private List<Integer> getMonthsBySeason(Season season) {
