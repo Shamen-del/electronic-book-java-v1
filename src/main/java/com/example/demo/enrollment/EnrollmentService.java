@@ -48,6 +48,13 @@ public class EnrollmentService {
         return enrollmentRepository.findByStudentId(studentId);
     }
 
+    public void deleteEnrollment(Long enrollmentId) {
+        if (enrollmentRepository.findById(enrollmentId).isEmpty()) {
+            throw new IllegalStateException("Enrollment with id " + enrollmentId + " does not exist!");
+        }
+        enrollmentRepository.deleteById(enrollmentId);
+    }
+
     public EnrollmentResponseDTO convertToDTO(Enrollment e) {
         return new EnrollmentResponseDTO(
                 e.getId(),

@@ -30,4 +30,9 @@ public class EnrollmentController {
         return enrollmentService.getEnrollmentsByStudent(studentId).stream()
                 .map(enrollmentService::convertToDTO).toList();
     }
+
+    @DeleteMapping(path = "{enrollmentId}")
+    public void deleteEnrollment(@PathVariable Long enrollmentId) {
+        enrollmentService.deleteEnrollment(enrollmentId);
+    }
 }
