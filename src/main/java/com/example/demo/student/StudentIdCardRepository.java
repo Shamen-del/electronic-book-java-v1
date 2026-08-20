@@ -9,6 +9,4 @@ import java.util.Optional;
 @Repository
 public interface StudentIdCardRepository extends JpaRepository<StudentIdCard, Long> {
     Optional<StudentIdCard> findByCardNumber(String cardNumber);
-
-
 }
