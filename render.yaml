@@ -1,15 +1,15 @@
-# Place this file at the root of the spring-data-jpa-academic-tracker repo,
-# next to pom.xml. Covers the backend web service + Postgres database.
-# The frontend is a separate repo, so it's created manually in the Render
-# dashboard instead (see README.md) rather than in this Blueprint.
+# Place this file at the root of the electronic-book-java-v1 repo,
+# next to pom.xml and Dockerfile. Covers the backend web service + Postgres
+# database. Render has no native Java runtime, so this deploys via Docker
+# (see Dockerfile). The frontend is a separate repo, so it's created
+# manually in the Render dashboard instead (see README.md).
 
 services:
   - type: web
     name: school-backend
-    runtime: java
+    runtime: docker
     plan: free
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -jar target/*.jar
+    dockerfilePath: ./Dockerfile
     envVars:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
@@ -40,4 +40,4 @@ databases:
   - name: school-db
     plan: free
     databaseName: sbpractice
-    user: postgres
+    user: school_admin              # "postgres" is reserved on Render, can't be used here
