@@ -1,8 +1,9 @@
 # Place this file at the root of the electronic-book-java-v1 repo,
-# next to pom.xml and Dockerfile. Covers the backend web service + Postgres
-# database. Render has no native Java runtime, so this deploys via Docker
-# (see Dockerfile). The frontend is a separate repo, so it's created
-# manually in the Render dashboard instead (see README.md).
+# next to pom.xml and Dockerfile. Covers the backend web service only --
+# the database is hosted on Neon (external), not Render, since Render's
+# free tier only allows one free Postgres per account and that's already
+# in use by another project. See README.md for the Neon setup steps and
+# what to paste into the five DB_* variables below.
 
 services:
   - type: web
@@ -14,30 +15,14 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: prod
       - key: DB_HOST
-        fromDatabase:
-          name: school-db
-          property: host
+        sync: false   # e.g. ep-cool-hill-12345.us-east-2.aws.neon.tech
       - key: DB_PORT
-        fromDatabase:
-          name: school-db
-          property: port
+        value: "5432"
       - key: DB_NAME
-        fromDatabase:
-          name: school-db
-          property: database
+        sync: false   # e.g. neondb
       - key: DB_USER
-        fromDatabase:
-          name: school-db
-          property: user
+        sync: false   # e.g. neondb_owner
       - key: DB_PASSWORD
-        fromDatabase:
-          name: school-db
-          property: password
+        sync: false
       - key: CORS_ALLOWED_ORIGINS
-        sync: false                  # fill in with the frontend's URL after it's deployed
-
-databases:
-  - name: school-db
-    plan: free
-    databaseName: sbpractice
-    user: school_admin              # "postgres" is reserved on Render, can't be used here
+        sync: false   # your school-frontend URL, e.g. https://school-frontend-3p3y.onrender.com
