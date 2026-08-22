@@ -54,12 +54,19 @@ public class CourseService {
                 ? course.getCoursePrerequisiteId().getId()
                 : null;
 
+        Long teacherId = course.getTeacher() != null ? course.getTeacher().getId() : null;
+        String teacherName = course.getTeacher() != null
+                ? course.getTeacher().getFirstName() + " " + course.getTeacher().getLastName()
+                : null;
+
         return new CourseResponseDTO(
                 course.getId(),
                 course.getCourseName(),
                 course.getCredits(),
                 prerequisiteId,
-                enrolledStudents
+                enrolledStudents,
+                teacherId,
+                teacherName
         );
     }
 

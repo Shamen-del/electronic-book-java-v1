@@ -8,19 +8,25 @@ public class CourseResponseDTO {
     private Integer credits;
     private Long prerequisiteId;
     private List<String> enrolledStudents;
+    private Long teacherId;
+    private String teacherName;
 
     public CourseResponseDTO(
             Long id,
             String courseName,
             Integer credits,
             Long prerequisiteId,
-            List<String> enrolledStudents
+            List<String> enrolledStudents,
+            Long teacherId,
+            String teacherName
     ) {
         this.id = id;
         this.courseName = courseName;
         this.credits = credits;
         this.prerequisiteId = prerequisiteId;
         this.enrolledStudents = enrolledStudents;
+        this.teacherId = teacherId;
+        this.teacherName = teacherName;
     }
 
     // Getters
@@ -29,9 +35,13 @@ public class CourseResponseDTO {
     public Integer getCredits() { return credits; }
     public Long getPrerequisiteId() { return prerequisiteId; }
     public List<String> getEnrolledStudents() { return enrolledStudents; }
+    public Long getTeacherId() { return teacherId; }
+    public String getTeacherName() { return teacherName; }
 
     // Setters
     public void setCourseName(String courseName) { this.courseName = courseName; }
     public void setCredits(Integer credits) { this.credits = credits; }
     public void setEnrolledStudents(List<String> enrolledStudents) { this.enrolledStudents = enrolledStudents; }
+    public void setTeacherId(Long teacherId) { this.teacherId = teacherId; }
+    public void setTeacherName(String teacherName) { this.teacherName = teacherName; }
 }
