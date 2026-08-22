@@ -1,14 +1,16 @@
 # Render has no native Java runtime, so the backend deploys as a Docker image.
 # Multi-stage build: compile with Maven, run on a slim JRE.
+#
+# Uses the system "mvn" bundled in the maven base image directly, rather
+# than the project's ./mvnw wrapper -- avoids wrapper-script quirks
+# (line-ending/argument-parsing issues) that can surface only inside
+# Docker builds.
 
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY pom.xml .
-COPY .mvn .mvn
-COPY mvnw .
-RUN chmod +x mvnw
 COPY src src
-RUN ./mvnw clean package -DskipTests
+RUN mvn clean package -DskipTests
 
 FROM eclipse-temurin:17-jre
 WORKDIR /app
