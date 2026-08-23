@@ -3,7 +3,6 @@ package com.example.demo.student;
 import com.example.demo.dto.StudentRegistrationRequestDTO;
 import com.example.demo.dto.StudentResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.support.NullValue;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -29,8 +28,8 @@ public class StudentController {
     // Endpoint: GET http://localhost:8080/api/v1/students/{studentId}
     @GetMapping(path = "{studentId}")
     public StudentResponseDTO getStudentById(@PathVariable("studentId") Long studentId) {
-       Student student = studentService.getStudentWithCourses(studentId);
-       return studentService.convertToDTO(student);
+        Student student = studentService.getStudentWithCourses(studentId);
+        return studentService.convertToDTO(student);
     }
 
     // Endpoint: POST http://localhost:8080/api/v1/students
@@ -44,5 +43,11 @@ public class StudentController {
                 request.getAge()
         );
         studentService.addStudent(student);
+    }
+
+    // Endpoint: DELETE http://localhost:8080/api/v1/students/{studentId}
+    @DeleteMapping(path = "{studentId}")
+    public void deleteStudent(@PathVariable("studentId") Long studentId) {
+        studentService.deleteStudent(studentId);
     }
 }

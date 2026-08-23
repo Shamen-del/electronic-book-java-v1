@@ -45,6 +45,15 @@ public class StudentService {
         studentRepository.save(student);
     }
 
+    public void deleteStudent(Long studentId) {
+        if (studentRepository.findById(studentId).isEmpty()) {
+            throw new IllegalStateException("Student with id " + studentId + " does not exist!");
+        }
+        // Student's id card and enrollments are cascade-deleted automatically
+        // (see cascade = CascadeType.ALL, orphanRemoval = true on Student).
+        studentRepository.deleteById(studentId);
+    }
+
     private void generateCardNumber(StudentIdCard studentIdCard) {
         Random random = new Random();
         int min = 10000; int max = 99999;
